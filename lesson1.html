@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Finger DIV Generative (MediaPipe)</title>
+</head>
+<body>
+
+<div id="wrap">
+ <video id="cam"></video>
+</div>
+
+<script>
+const video = document.getElementById("cam");
+
+async function startCamera(){
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: "user" },
+    audio: false
+  });
+  video.srcObject = stream;
+  await video.play();
+}
+
+startCamera();
+</script>
+
+</body>
+</html>
